@@ -18,16 +18,16 @@ The simulation uses the following parameters:
 
 | Parameter | Value | Description |
 |---|---:|---|
-| \(m_1\) | 1 kg | Mass of first bob |
-| \(m_2\) | 4 kg | Mass of second bob |
-| \(l_1\) | 1 m | Length of first rod |
-| \(l_2\) | 2 m | Length of second rod |
-| \(g\) | 9.8 m/s² | Acceleration due to gravity |
+| $\(m_1\)$ | 1 kg | Mass of first bob |
+| $\(m_2\)$ | 4 kg | Mass of second bob |
+| $\(l_1\)$ | 1 m | Length of first rod |
+| $\(l_2\)$ | 2 m | Length of second rod |
+| $\(g\)$ | 9.8 m/s² | Acceleration due to gravity |
 
 ### Initial Conditions
 
 The initial state vector is defined as
-
+$$
 \[
 U_0 =
 \begin{bmatrix}
@@ -44,7 +44,7 @@ U_0 =
 0
 \end{bmatrix}.
 \]
-
+$$
 Here, the angles are measured from the downward vertical.
 
 The simulation is performed over a time interval of 0–15 seconds using 1000 evaluation points.
@@ -52,30 +52,32 @@ The simulation is performed over a time interval of 0–15 seconds using 1000 ev
 ## Equations of Motion
 
 The equations of motion are derived using the Euler–Lagrange formulation:
-
+$$
 \[
 \frac{d}{dt}\left(\frac{\partial L}{\partial \dot q_i}\right)
 -\frac{\partial L}{\partial q_i}=0,
 \]
-
-where \(L=T-V\) is the Lagrangian, \(T\) is kinetic energy, and \(V\) is potential energy.
+$$
+where $$\(L=T-V\)$$ is the Lagrangian, $$\(T\)$$ is kinetic energy, and $$\(V\)$$ is potential energy.
 
 Defining
-
+$$
 \[
 \delta=\theta_1-\theta_2,
 \]
-
+$$
+$$
 \[
 M=m_1+m_2,
 \]
-
+$$
+$$
 \[
 D=m_1+m_2\sin^2\delta,
 \]
-
+$$
 the angular accelerations are
-
+$$
 \[
 \alpha_1 =
 \frac{
@@ -87,9 +89,9 @@ the angular accelerations are
 l_1D
 },
 \]
-
+$$
 and
-
+$$
 \[
 \alpha_2 =
 \frac{
@@ -100,9 +102,9 @@ M(l_1\omega_1^2\sin\delta-g\sin\theta_2)
 l_2D
 }.
 \]
-
+$$
 The equations are expressed as a system of four first-order differential equations:
-
+$$
 \[
 \frac{dU}{dt}=
 \begin{bmatrix}
@@ -112,7 +114,7 @@ The equations are expressed as a system of four first-order differential equatio
 \alpha_2
 \end{bmatrix}.
 \]
-
+$$
 ## Numerical Methods
 
 ### 1. Fourth-Order Runge–Kutta (RK4)
@@ -162,22 +164,22 @@ The results from RK4 and SciPy DOP853 are displayed on the same graphs to examin
 
 Two separate plots are generated:
 
-- First pendulum: \(\theta_1(t)\)
-- Second pendulum: \(\theta_2(t)\)
+- First pendulum: $$\(\theta_1(t)\)$$
+- Second pendulum: $$\(\theta_2(t)\)$$
 
 ### 3. Difference Between Numerical Solutions
 
 The absolute differences between the angular displacements obtained using the two methods are calculated:
-
+$$
 \[
 \Delta\theta_1(t)=
 |\theta_{1,\mathrm{RK4}}-\theta_{1,\mathrm{SciPy}}|,
-\]
-
+\]$$
+$$
 \[
 \Delta\theta_2(t)=
 |\theta_{2,\mathrm{RK4}}-\theta_{2,\mathrm{SciPy}}|.
-\]
+\]$$
 
 These differences are plotted using a logarithmic vertical axis (`semilogy`) to examine their variation over several orders of magnitude.
 
@@ -188,7 +190,7 @@ The maximum differences are also calculated.
 The total mechanical energy is calculated for both numerical solutions.
 
 The kinetic energy is
-
+$$
 \[
 T=
 \frac12(m_1+m_2)l_1^2\omega_1^2
@@ -196,28 +198,29 @@ T=
 +m_2l_1l_2\omega_1\omega_2
 \cos(\theta_1-\theta_2).
 \]
+$$
 
 The potential energy is
-
+$$
 \[
 V=-(m_1+m_2)gl_1\cos\theta_1
 -m_2gl_2\cos\theta_2.
 \]
-
+$$
 Therefore, the total mechanical energy is
-
+$$
 \[
 E=T+V.
 \]
-
+$$
 The energy conservation behaviour is examined by plotting the total energy against time for both methods.
 
 The relative energy error is also calculated:
-
+$$
 \[
 \epsilon(t)=
 \left|\frac{E(t)-E(0)}{E(0)}\right|.
-\]
+\]$$
 
 A logarithmic plot of the relative energy error helps examine the numerical accuracy and energy conservation behaviour of the two methods.
 
@@ -227,8 +230,8 @@ The simulation produces the following numerical comparisons:
 
 | Quantity | Maximum difference |
 |---|---:|
-| \(\theta_1\) (RK4 vs SciPy) | 0.40490 rad |
-| \(\theta_2\) (RK4 vs SciPy) | 0.21849 rad |
+| $$\(\theta_1\)$$ (RK4 vs SciPy) | 0.40490 rad |
+| $$\(\theta_2\)$$ (RK4 vs SciPy) | 0.21849 rad |
 
 These values correspond to the particular parameters, initial conditions, and simulation settings used in this run.
 
