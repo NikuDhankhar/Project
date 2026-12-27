@@ -18,11 +18,11 @@ The simulation uses the following parameters:
 
 | Parameter | Value | Description |
 |---|---:|---|
-| $\(m_1\)$ | 1 kg | Mass of first bob |
-| $\(m_2\)$ | 4 kg | Mass of second bob |
-| $\(l_1\)$ | 1 m | Length of first rod |
-| $\(l_2\)$ | 2 m | Length of second rod |
-| $\(g\)$ | 9.8 m/s² | Acceleration due to gravity |
+| $\m_1\$ | 1 kg | Mass of first bob |
+| $\m_2\$ | 4 kg | Mass of second bob |
+| $\l_1\$ | 1 m | Length of first rod |
+| $\l_2\$ | 2 m | Length of second rod |
+| $\g\$ | 9.8 m/s² | Acceleration due to gravity |
 
 ### Initial Conditions
 
