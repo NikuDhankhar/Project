@@ -122,6 +122,7 @@ Simple-Harmonic-Oscillator/
 ├── SHO_animation.gif
 ├── Driven_SHO_animation.gif
 └── README.md
+``` 
 
 ## What I Explored
 
